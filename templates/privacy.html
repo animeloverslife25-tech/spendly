@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+<section class="legal">
+    <div class="legal-inner">
+        <h1 class="legal-title">Privacy Policy</h1>
+        <p class="legal-meta">Last updated: December 26, 2026</p>
+
+        <h2 class="legal-heading">1. Data We Collect</h2>
+        <p class="legal-text">
+            When you use Spendly, we collect the information you provide directly:
+            your account details (such as your email address and login credentials),
+            and the expense records you enter, including category, amount, description,
+            and date. We do not require any additional information beyond what is
+            needed to run the Service for you.
+        </p>
+
+        <h2 class="legal-heading">2. How We Use Your Data</h2>
+        <p class="legal-text">
+            Your data is used solely to operate the Service: authenticating your
+            account, storing and displaying your expense records, and providing you
+            with summaries and category breakdowns of your spending. We do not sell
+            your personal data or use it for advertising.
+        </p>
+
+        <h2 class="legal-heading">3. Data Storage</h2>
+        <p class="legal-text">
+            Your data is stored on secure servers accessible only to the operators of
+            Spendly. Access is restricted to authorized personnel who need it to
+            maintain the Service. We take reasonable technical and organizational
+            measures to protect your data against unauthorized access, loss, or
+            alteration.
+        </p>
+
+        <h2 class="legal-heading">4. Third Party Services</h2>
+        <p class="legal-text">
+            Spendly may use third-party services to host the application and deliver
+            it to your browser. These providers process data only as permitted by
+            their own privacy policies. We do not intentionally share your data with
+            any other third parties for their own purposes.
+        </p>
+
+        <h2 class="legal-heading">5. Contact Us</h2>
+        <p class="legal-text">
+            If you have any questions about this Privacy Policy or how your data is
+            handled, you can reach us at the contact address provided in the app.
+            If you would like your data corrected or deleted, please contact us and
+            we will assist within a reasonable timeframe.
+        </p>
+
+        <div class="legal-actions">
+            <a href="{{ url_for('landing') }}" class="btn-ghost">Back to home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
