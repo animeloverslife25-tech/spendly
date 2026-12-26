@@ -29,6 +29,11 @@ def login():
     return render_template("login.html")
 
 
+@app.route("/terms")
+def terms():
+    return render_template("terms.html")
+
+
 # ------------------------------------------------------------------ #
 # Database Routes (students will implement)                       #
 # ------------------------------------------------------------------ #
