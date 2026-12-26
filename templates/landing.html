@@ -23,7 +23,7 @@
     </p>
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="btn-hero">Create free account</a>
-        <a href="#features" class="btn-hero">See how it works</a>
+        <button type="button" id="openVideoModal" class="btn-hero">See how it works</button>
     </div>
     <div class="hero-visual">
         <div class="mock-window">
@@ -73,6 +73,16 @@
     </div>
 </section>
 
+<!-- Video Modal Overlay -->
+<div id="videoModal" class="video-modal-overlay">
+    <div class="video-modal-container">
+        <button type="button" id="closeVideoModal" class="video-modal-close" aria-label="Close modal">&times;</button>
+        <div class="video-iframe-wrapper">
+            <iframe id="youtubeIframe" src="" data-src="https://www.youtube.com/embed/QDia3e12czc?autoplay=1" title="Spendly Demo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
 <section class="features" id="features">
     <div class="features-inner">
         <div class="feature-card">
@@ -101,4 +111,46 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const openBtn = document.getElementById('openVideoModal');
+        const closeBtn = document.getElementById('closeVideoModal');
+        const modal = document.getElementById('videoModal');
+        const iframe = document.getElementById('youtubeIframe');
+
+        if (openBtn && modal && iframe) {
+            const videoUrl = iframe.getAttribute('data-src');
+
+            openBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                iframe.src = videoUrl;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            function closeModal() {
+                modal.classList.remove('active');
+                iframe.src = '';
+                document.body.style.overflow = '';
+            }
+
+            closeBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+    });
+</script>
 {% endblock %}
